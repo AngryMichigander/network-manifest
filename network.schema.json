@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/AngryMichigander/network-manifest/raw/main/network.schema.json",
+  "title": "AngryMichigander Network Manifest",
+  "description": "Shared site manifest describing peer sites in the AngryMichigander Network. Consumed by each member site to render a unified footer.",
+  "type": "object",
+  "required": ["network_name", "version", "sites"],
+  "additionalProperties": false,
+  "properties": {
+    "network_name": {
+      "type": "string",
+      "description": "Human-readable network name shown in the footer."
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of this manifest, matching the git tag.",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "sites": {
+      "type": "array",
+      "description": "List of peer sites in the network.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "url", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name of the site."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Canonical https URL for the site root."
+          },
+          "role": {
+            "type": "string",
+            "description": "Role within the network.",
+            "enum": ["hub", "member"]
+          },
+          "tagline": {
+            "type": "string",
+            "description": "Optional short tagline displayed alongside the site name."
+          }
+        }
+      }
+    }
+  }
+}

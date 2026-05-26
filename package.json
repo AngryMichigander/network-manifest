@@ -1,0 +1,9 @@
+{
+  "name": "@angrymichigander/network",
+  "version": "0.1.0",
+  "description": "Shared site manifest for the AngryMichigander Network",
+  "main": "network.json",
+  "files": ["network.json", "network.schema.json"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/AngryMichigander/network-manifest.git" }
+}
